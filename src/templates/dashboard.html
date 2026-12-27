@@ -1,0 +1,112 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">AI Agent Engineering Toolkit</div>
+    <div class="page-sub">J1K-AET-011 &nbsp;·&nbsp; Welcome back, {{ current_user.name }}</div>
+  </div>
+  <a href="{{ url_for('main.workflows') }}" class="btn btn-primary">+ New Workflow</a>
+</div>
+
+<!-- Stats -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="sv">{{ agent_count }}</div>
+    <div class="sl">Agents</div>
+  </div>
+  <div class="stat-card">
+    <div class="sv">{{ workflow_count }}</div>
+    <div class="sl">Workflows</div>
+  </div>
+  <div class="stat-card">
+    <div class="sv">{{ exec_count }}</div>
+    <div class="sl">Executions</div>
+  </div>
+  <div class="stat-card">
+    <div class="sv" style="color:{% if pending_count > 0 %}var(--warning){% else %}var(--accent){% endif %}">{{ pending_count }}</div>
+    <div class="sl">Pending Approvals</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <!-- Execution summary -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Execution Summary</span>
+      <a href="{{ url_for('main.executions') }}" class="btn btn-sm">View All</a>
+    </div>
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
+      <div class="stat-card">
+        <div class="sv" style="color:var(--success)">{{ completed }}</div>
+        <div class="sl">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="sv" style="color:var(--running)">{{ running }}</div>
+        <div class="sl">Running</div>
+      </div>
+      <div class="stat-card">
+        <div class="sv" style="color:var(--danger)">{{ failed }}</div>
+        <div class="sl">Failed</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent executions -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Recent Executions</span>
+    </div>
+    {% if recent %}
+    <table>
+      <thead><tr><th>Run ID</th><th>Status</th><th>Started</th></tr></thead>
+      <tbody>
+        {% for ex in recent %}
+        <tr>
+          <td><a href="{{ url_for('main.execution_detail', exec_id=ex.id) }}">{{ ex.run_id[:16] }}…</a></td>
+          <td>
+            {% if ex.status == 'completed' %}<span class="badge badge-green">completed</span>
+            {% elif ex.status == 'failed' %}<span class="badge badge-red">failed</span>
+            {% elif ex.status == 'running' %}<span class="badge badge-blue">running</span>
+            {% elif ex.status == 'waiting_approval' %}<span class="badge badge-yellow">awaiting</span>
+            {% else %}<span class="badge badge-gray">{{ ex.status }}</span>{% endif %}
+          </td>
+          <td style="color:var(--muted)">{{ ex.started_at.strftime('%m/%d %H:%M') if ex.started_at else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">No executions yet. Create an agent and workflow to get started.</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if pending_count > 0 %}
+<div class="card mt-16" style="border-color:var(--warning)">
+  <div class="card-header">
+    <span class="card-title" style="color:var(--warning)">⚠ Pending Approvals ({{ pending_count }})</span>
+    <a href="{{ url_for('main.executions') }}" class="btn btn-sm">Review</a>
+  </div>
+  <p style="font-size:13px;color:var(--muted)">
+    One or more workflows are paused at a human-approval gate.
+    Review the execution detail to approve or reject.
+  </p>
+</div>
+{% endif %}
+
+<!-- Quick actions -->
+<div class="card mt-16">
+  <div class="card-title mb-16">Quick Actions</div>
+  <div class="flex flex-wrap">
+    <a href="{{ url_for('main.agents') }}" class="btn">◈ Manage Agents</a>
+    <a href="{{ url_for('main.workflows') }}" class="btn">⟳ Manage Workflows</a>
+    <a href="{{ url_for('main.executions') }}" class="btn">▷ View Executions</a>
+    <a href="{{ url_for('main.tools') }}" class="btn">⚙ Tool Registry</a>
+  </div>
+</div>
+
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

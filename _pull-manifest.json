@@ -1,0 +1,161 @@
+{
+  "remote": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING",
+  "files": [
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/CHANGELOG.md",
+      "listed_size": 502,
+      "written_size": 502
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/INSTALL.md",
+      "listed_size": 534,
+      "written_size": 534
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/LICENSE.md",
+      "listed_size": 397,
+      "written_size": 397
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/QUICKSTART.md",
+      "listed_size": 600,
+      "written_size": 600
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/README.md",
+      "listed_size": 1330,
+      "written_size": 1330
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/SECURITY.md",
+      "listed_size": 589,
+      "written_size": 589
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/START-HERE.md",
+      "listed_size": 734,
+      "written_size": 734
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/SUPPORT.md",
+      "listed_size": 656,
+      "written_size": 656
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/VERSION",
+      "listed_size": 6,
+      "written_size": 6
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/install.sh",
+      "listed_size": 650,
+      "written_size": 650
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/migrations/001_initial.sql",
+      "listed_size": 223,
+      "written_size": 223
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/requirements.txt",
+      "listed_size": 186,
+      "written_size": 186
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/app.py",
+      "listed_size": 23147,
+      "written_size": 23147
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/core/agent_toolkit.py",
+      "listed_size": 20484,
+      "written_size": 20484
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/agent_detail.html",
+      "listed_size": 2748,
+      "written_size": 2748
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/agents.html",
+      "listed_size": 3736,
+      "written_size": 3736
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/base.html",
+      "listed_size": 8782,
+      "written_size": 8782
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/dashboard.html",
+      "listed_size": 4181,
+      "written_size": 4181
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/execution_detail.html",
+      "listed_size": 5212,
+      "written_size": 5212
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/executions.html",
+      "listed_size": 2755,
+      "written_size": 2755
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/list.html",
+      "listed_size": 2663,
+      "written_size": 2663
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/login.html",
+      "listed_size": 1029,
+      "written_size": 1029
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/setup.html",
+      "listed_size": 1300,
+      "written_size": 1300
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/tools.html",
+      "listed_size": 2779,
+      "written_size": 2779
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/workflow_detail.html",
+      "listed_size": 6118,
+      "written_size": 6118
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/src/templates/workflows.html",
+      "listed_size": 3399,
+      "written_size": 3399
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/start.sh",
+      "listed_size": 788,
+      "written_size": 788
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/status.sh",
+      "listed_size": 424,
+      "written_size": 424
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/stop.sh",
+      "listed_size": 378,
+      "written_size": 378
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/tests/test_agent_toolkit.py",
+      "listed_size": 10512,
+      "written_size": 10512
+    },
+    {
+      "path": "/Volumes/INTELLECTUAL-PROPERTY/*NEW/new/JAVA1KIND-COMMERCIAL-SOFTWARE-PORTFOLIO/PRODUCTS/11-AI-AGENT-ENGINEERING/uninstall.sh",
+      "listed_size": 399,
+      "written_size": 399
+    }
+  ],
+  "skipped": []
+}

@@ -1,0 +1,156 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Workflow — {{ workflow.name }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">{{ workflow.name }}</div>
+    <div class="page-sub">{{ workflow.engine_id }} &nbsp;·&nbsp; {{ workflow.step_count }} step{{ 's' if workflow.step_count != 1 else '' }}</div>
+  </div>
+  <div class="flex">
+    <a href="{{ url_for('main.workflows') }}" class="btn">← Back</a>
+    <button class="btn btn-primary" onclick="openModal('modal-execute')">▷ Execute</button>
+  </div>
+</div>
+
+<div class="grid-2">
+  <!-- Steps -->
+  <div class="card">
+    <div class="card-title mb-16">Steps</div>
+    {% if steps %}
+    <div style="display:flex;flex-direction:column;gap:8px">
+      {% for step in steps %}
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-weight:600;font-size:13px">{{ loop.index }}. {{ step.name }}</span>
+          <span class="badge badge-purple" style="font-size:10px">{{ step.step_type }}</span>
+        </div>
+        {% if step.config %}
+        <div style="margin-top:6px;font-size:11px;color:var(--muted);font-family:monospace">
+          {{ step.config | tojson }}
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">No steps serialised.</p>
+    {% endif %}
+  </div>
+
+  <!-- Executions -->
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Executions ({{ executions|length }})</span>
+      <a href="{{ url_for('main.executions') }}" class="btn btn-sm">View All</a>
+    </div>
+    {% if executions %}
+    <table>
+      <thead><tr><th>Run ID</th><th>Status</th><th>Tokens (mock: n/a)</th><th>Duration</th></tr></thead>
+      <tbody>
+        {% for ex in executions %}
+        <tr>
+          <td><a href="{{ url_for('main.execution_detail', exec_id=ex.id) }}">{{ ex.run_id[:14] }}…</a></td>
+          <td>
+            {% if ex.status == 'completed' %}<span class="badge badge-green">completed</span>
+            {% elif ex.status == 'failed' %}<span class="badge badge-red">failed</span>
+            {% elif ex.status == 'running' %}<span class="badge badge-blue">running</span>
+            {% elif ex.status == 'waiting_approval' %}<span class="badge badge-yellow">awaiting</span>
+            {% else %}<span class="badge badge-gray">{{ ex.status }}</span>{% endif %}
+          </td>
+          <td>—</td>
+          <td style="color:var(--muted)">{{ ex.duration_s }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">No executions yet. Click Execute above.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Execution result panel (populated by JS) -->
+<div id="exec-result" style="display:none" class="card mt-16">
+  <div class="card-title mb-16">Last Execution Result</div>
+  <div id="exec-result-body"></div>
+</div>
+
+<!-- Execute Modal -->
+<div class="modal-overlay" id="modal-execute">
+  <div class="modal">
+    <div class="modal-title">Execute Workflow</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">
+      Runs <strong style="color:var(--text)">{{ workflow.name }}</strong> against an agent using the mock LLM provider.
+    </p>
+    <form id="form-execute">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label>Agent</label>
+        <select name="agent_id" id="sel-agent">
+          {% if agents %}
+            {% for a in agents %}
+            <option value="{{ a.id }}">{{ a.name }} ({{ a.model }})</option>
+            {% endfor %}
+          {% else %}
+            <option value="">— auto-create default —</option>
+          {% endif %}
+        </select>
+      </div>
+      {% if not agents %}
+      <p style="font-size:12px;color:var(--warning)">No agents found. A default agent will be created automatically.</p>
+      {% endif %}
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('modal-execute')">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-run" onclick="runWorkflow()">▷ Run Now</button>
+      </div>
+    </form>
+    <div id="run-status" style="margin-top:14px;font-size:13px;display:none"></div>
+  </div>
+</div>
+
+<script>
+async function runWorkflow(){
+  const btn = document.getElementById('btn-run');
+  const status = document.getElementById('run-status');
+  btn.disabled = true;
+  btn.textContent = '…Running';
+  status.style.display = 'block';
+  status.innerHTML = '<span style="color:var(--running)">Executing workflow…</span>';
+
+  const form = document.getElementById('form-execute');
+  const fd = new FormData(form);
+
+  try {
+    const res = await fetch("{{ url_for('main.execute_workflow', workflow_id=workflow.id) }}", {
+      method: 'POST',
+      body: fd,
+    });
+    const data = await res.json();
+
+    if(data.ok){
+      status.innerHTML = `<span style="color:var(--success)">✓ Completed</span>
+        &nbsp; Run: <code>${data.run_id}</code>
+        &nbsp; Steps: ${data.steps_completed ? data.steps_completed.length : 0}`;
+
+      const result = document.getElementById('exec-result');
+      const body = document.getElementById('exec-result-body');
+      result.style.display = 'block';
+      body.textContent = JSON.stringify(data, null, 2); body.className = 'code-block';
+
+      closeModal('modal-execute');
+      setTimeout(()=>location.reload(), 1200);
+    } else {
+      status.textContent = '✗ Failed: ' + (data.error || 'unknown error');
+    }
+  } catch(e) {
+    status.textContent = 'Network error: ' + e;
+  }
+  btn.disabled = false;
+  btn.textContent = '▷ Run Now';
+}
+</script>
+
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

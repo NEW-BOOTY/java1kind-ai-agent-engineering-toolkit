@@ -1,0 +1,22 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Setup{% endblock %}
+{% block content %}
+<div style="max-width:440px;margin:80px auto">
+  <div class="card">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:22px;font-weight:800;color:var(--accent)">JAVA1KIND™</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">AI Agent Engineering Toolkit</div>
+      <div style="font-size:12px;color:var(--border);margin-top:2px">First-run setup — create administrator account</div>
+    </div>
+    <form method="POST" action="{{ url_for('auth.setup') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group"><label>Full Name</label><input type="text" name="name" required autofocus></div>
+      <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+      <div class="form-group"><label>Password (min 8 chars)</label><input type="password" name="password" required minlength="8"></div>
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Create Account &amp; Launch →</button>
+    </form>
+  </div>
+</div>
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

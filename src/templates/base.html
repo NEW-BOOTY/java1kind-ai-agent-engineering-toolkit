@@ -1,0 +1,173 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}AI Agent Engineering Toolkit{% endblock %} — JAVA1KIND™</title>
+<style>
+:root{
+  --bg:#0f1117;
+  --surface:#161b2e;
+  --surface2:#1e2540;
+  --border:#2a3050;
+  --text:#e2e8f0;
+  --muted:#8892a4;
+  --accent:#818cf8;
+  --accent-dark:#6366f1;
+  --success:#34d399;
+  --warning:#fbbf24;
+  --danger:#f87171;
+  --running:#60a5fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.6;color:var(--text);background:var(--bg)}
+
+/* ── Sidebar ── */
+.sidebar{position:fixed;top:0;left:0;width:224px;height:100vh;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto}
+.sidebar .brand{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.brand-logo{font-size:16px;font-weight:800;color:var(--accent);letter-spacing:.04em}
+.brand-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.sidebar nav{flex:1;padding:12px 0}
+.sidebar nav a{display:flex;align-items:center;gap:8px;padding:9px 20px;color:var(--muted);text-decoration:none;font-size:13px;transition:all .15s}
+.sidebar nav a:hover{color:var(--text);background:var(--surface2)}
+.sidebar nav a.active{color:var(--accent);background:var(--surface2);border-right:2px solid var(--accent)}
+.sidebar nav .nav-section{padding:16px 20px 4px;font-size:10px;font-weight:700;color:var(--border);text-transform:uppercase;letter-spacing:.08em}
+.sidebar-footer{padding:16px 20px;border-top:1px solid var(--border)}
+
+/* ── Main content ── */
+.main{margin-left:224px;padding:28px 32px;min-height:100vh}
+.page-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px}
+.page-title{font-size:22px;font-weight:700;color:var(--text)}
+.page-sub{font-size:12px;color:var(--muted);margin-top:3px}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:6px;border:1px solid var(--border);background:var(--surface2);color:var(--text);text-decoration:none;font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn-primary{background:var(--accent-dark);color:#fff;border-color:var(--accent-dark)}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-success{background:#065f46;color:#34d399;border-color:#065f46}
+.btn-danger{background:#7f1d1d;color:#f87171;border-color:#7f1d1d}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-full{width:100%;justify-content:center}
+
+/* ── Cards ── */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:600;color:var(--text)}
+
+/* ── Stat grid ── */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-bottom:28px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.stat-card .sv{font-size:30px;font-weight:800;color:var(--accent)}
+.stat-card .sl{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ── Tables ── */
+table{width:100%;border-collapse:collapse}
+th,td{padding:11px 14px;text-align:left;font-size:13px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--surface)}
+tr:hover td{background:var(--surface2)}
+td a{color:var(--accent);text-decoration:none}
+td a:hover{text-decoration:underline}
+
+/* ── Badges ── */
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-green{background:#064e3b;color:var(--success)}
+.badge-yellow{background:#451a03;color:var(--warning)}
+.badge-red{background:#450a0a;color:var(--danger)}
+.badge-blue{background:#1e3a5f;color:var(--running)}
+.badge-purple{background:#2e1065;color:var(--accent)}
+.badge-gray{background:var(--surface2);color:var(--muted)}
+
+/* ── Alerts ── */
+.alert{padding:11px 16px;border-radius:6px;margin-bottom:16px;font-size:13px;border-left:3px solid}
+.alert-success{background:#064e3b22;color:var(--success);border-color:var(--success)}
+.alert-error{background:#450a0a22;color:var(--danger);border-color:var(--danger)}
+.alert-info{background:#1e3a5f22;color:var(--running);border-color:var(--running)}
+
+/* ── Forms ── */
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-size:12px;font-weight:600;margin-bottom:5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:6px;font-size:13px;background:var(--surface2);color:var(--text);transition:border-color .15s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent)}
+.form-group textarea{resize:vertical;min-height:80px}
+
+/* ── Modal ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:28px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto}
+.modal-title{font-size:17px;font-weight:700;margin-bottom:20px;color:var(--text)}
+.modal-footer{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+
+/* ── Code block ── */
+.code-block{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:12px 14px;font-family:"SF Mono","Fira Code",monospace;font-size:12px;white-space:pre-wrap;word-break:break-all;color:var(--muted);max-height:280px;overflow-y:auto}
+
+/* ── Grid helpers ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mt-16{margin-top:16px}
+.mb-16{margin-bottom:16px}
+.flex{display:flex;align-items:center;gap:10px}
+.flex-wrap{flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+{% if current_user.is_authenticated %}
+<div class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">JAVA1KIND™</div>
+    <div class="brand-sub">AI Agent Engineering Toolkit</div>
+  </div>
+  <nav>
+    <div class="nav-section">Core</div>
+    <a href="{{ url_for('main.dashboard') }}" class="{{ 'active' if request.endpoint == 'main.dashboard' else '' }}">
+      ⬡ Dashboard
+    </a>
+    <a href="{{ url_for('main.agents') }}" class="{{ 'active' if request.endpoint in ['main.agents','main.agent_detail'] else '' }}">
+      ◈ Agents
+    </a>
+    <a href="{{ url_for('main.workflows') }}" class="{{ 'active' if request.endpoint in ['main.workflows','main.workflow_detail'] else '' }}">
+      ⟳ Workflows
+    </a>
+    <a href="{{ url_for('main.executions') }}" class="{{ 'active' if request.endpoint in ['main.executions','main.execution_detail'] else '' }}">
+      ▷ Executions
+    </a>
+    <div class="nav-section">Tools</div>
+    <a href="{{ url_for('main.tools') }}" class="{{ 'active' if request.endpoint == 'main.tools' else '' }}">
+      ⚙ Tool Registry
+    </a>
+    <div class="nav-section">API</div>
+    <a href="{{ url_for('main.api_stats') }}" target="_blank">◉ /api/stats</a>
+    <a href="{{ url_for('main.api_tools') }}" target="_blank">◉ /api/tools</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div style="font-size:11px;color:var(--muted);margin-bottom:10px">
+      {{ current_user.name }}<br>
+      <span style="color:var(--border)">{{ current_user.email }}</span>
+    </div>
+    <a href="{{ url_for('auth.logout') }}" class="btn btn-full" style="font-size:12px">↩ Sign out</a>
+  </div>
+</div>
+{% endif %}
+
+<div class="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+
+<script>
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+// Close on overlay click
+document.addEventListener('click',function(e){
+  if(e.target.classList.contains('modal-overlay'))e.target.classList.remove('open');
+});
+</script>
+
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+</body>
+</html>

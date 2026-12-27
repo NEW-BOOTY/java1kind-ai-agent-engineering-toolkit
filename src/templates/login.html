@@ -1,0 +1,20 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Sign In{% endblock %}
+{% block content %}
+<div style="max-width:400px;margin:80px auto">
+  <div class="card">
+    <div style="text-align:center;margin-bottom:24px">
+      <div style="font-size:22px;font-weight:800;color:var(--accent)">JAVA1KIND™</div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px">AI Agent Engineering Toolkit</div>
+    </div>
+    <form method="POST" action="{{ url_for('auth.login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group"><label>Email</label><input type="email" name="email" required autofocus></div>
+      <div class="form-group"><label>Password</label><input type="password" name="password" required></div>
+      <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Sign In →</button>
+    </form>
+  </div>
+</div>
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

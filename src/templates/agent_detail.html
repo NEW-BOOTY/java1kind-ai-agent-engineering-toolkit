@@ -1,0 +1,65 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Agent — {{ agent.name }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">{{ agent.name }}</div>
+    <div class="page-sub">
+      <span class="badge badge-purple" style="margin-right:6px">{{ agent.agent_type }}</span>
+      {{ agent.engine_id }}
+    </div>
+  </div>
+  <a href="{{ url_for('main.agents') }}" class="btn">← Back</a>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-title mb-16">Configuration</div>
+    <table>
+      <tr><td style="color:var(--muted);width:40%">ID</td><td style="font-family:monospace;font-size:12px">{{ agent.engine_id }}</td></tr>
+      <tr><td style="color:var(--muted)">Type</td><td>{{ agent.agent_type }}</td></tr>
+      <tr><td style="color:var(--muted)">Model</td><td>{{ agent.model }}</td></tr>
+      <tr><td style="color:var(--muted)">Created</td><td>{{ agent.created_at.strftime('%Y-%m-%d %H:%M') if agent.created_at else '—' }}</td></tr>
+    </table>
+    {% if agent.system_prompt %}
+    <div style="margin-top:16px">
+      <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em">System Prompt</div>
+      <div class="code-block">{{ agent.system_prompt }}</div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">Executions ({{ executions|length }})</span>
+    </div>
+    {% if executions %}
+    <table>
+      <thead><tr><th>Run ID</th><th>Status</th><th>Tokens (mock: n/a)</th><th>When</th></tr></thead>
+      <tbody>
+        {% for ex in executions %}
+        <tr>
+          <td><a href="{{ url_for('main.execution_detail', exec_id=ex.id) }}">{{ ex.run_id[:14] }}…</a></td>
+          <td>
+            {% if ex.status == 'completed' %}<span class="badge badge-green">completed</span>
+            {% elif ex.status == 'failed' %}<span class="badge badge-red">failed</span>
+            {% elif ex.status == 'running' %}<span class="badge badge-blue">running</span>
+            {% elif ex.status == 'waiting_approval' %}<span class="badge badge-yellow">awaiting</span>
+            {% else %}<span class="badge badge-gray">{{ ex.status }}</span>{% endif %}
+          </td>
+          <td>—</td>
+          <td style="color:var(--muted)">{{ ex.started_at.strftime('%m/%d %H:%M') if ex.started_at else '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p style="color:var(--muted);font-size:13px">No executions for this agent yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

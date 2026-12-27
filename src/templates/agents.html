@@ -1,0 +1,87 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Agents{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Agents</div>
+    <div class="page-sub">{{ agents|length }} agent{{ 's' if agents|length != 1 else '' }} registered</div>
+  </div>
+  <button class="btn btn-primary" onclick="openModal('modal-add-agent')">+ New Agent</button>
+</div>
+
+{% if agents %}
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px">
+  {% for a in agents %}
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <span style="font-weight:600;font-size:15px;color:var(--text)">{{ a.name }}</span>
+        <span class="badge badge-purple">{{ a.agent_type }}</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">Model: {{ a.model }}</div>
+    </div>
+    {% if a.system_prompt %}
+    <div style="font-size:12px;color:var(--muted);background:var(--surface2);border-radius:6px;padding:8px 10px;overflow:hidden;max-height:52px">
+      {{ a.system_prompt[:120] }}{% if a.system_prompt|length > 120 %}…{% endif %}
+    </div>
+    {% endif %}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto">
+      <span style="font-size:11px;color:var(--muted)">
+        {{ a.executions.count() }} execution{{ 's' if a.executions.count() != 1 else '' }}
+      </span>
+      <div class="flex">
+        <a href="{{ url_for('main.agent_detail', agent_id=a.id) }}" class="btn btn-sm">Detail</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:48px 20px">
+  <div style="font-size:40px;margin-bottom:12px">◈</div>
+  <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">No agents yet</div>
+  <p style="color:var(--muted);margin-bottom:20px;font-size:13px">Create your first agent to start running AI workflows.</p>
+  <button class="btn btn-primary" onclick="openModal('modal-add-agent')">+ New Agent</button>
+</div>
+{% endif %}
+
+<!-- Add Agent Modal -->
+<div class="modal-overlay" id="modal-add-agent">
+  <div class="modal">
+    <div class="modal-title">New Agent</div>
+    <form method="POST" action="{{ url_for('main.agents') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label>Agent Name *</label>
+        <input type="text" name="name" required placeholder="e.g. Data Analyst Agent">
+      </div>
+      <div class="form-group">
+        <label>Agent Type</label>
+        <select name="agent_type">
+          <option value="chat">chat</option>
+          <option value="task">task</option>
+          <option value="pipeline">pipeline</option>
+          <option value="coding">coding</option>
+          <option value="research">research</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Model</label>
+        <input type="text" name="model" value="mock-model" placeholder="mock-model / gpt-4 / claude-3">
+      </div>
+      <div class="form-group">
+        <label>System Prompt</label>
+        <textarea name="system_prompt" placeholder="You are a helpful assistant.">You are a helpful assistant.</textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('modal-add-agent')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Agent</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

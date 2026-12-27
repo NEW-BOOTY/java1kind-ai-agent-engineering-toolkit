@@ -1,0 +1,63 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Executions{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Executions</div>
+    <div class="page-sub">{{ executions|length }} total run{{ 's' if executions|length != 1 else '' }}</div>
+  </div>
+  <a href="{{ url_for('main.workflows') }}" class="btn btn-primary">▷ New Execution</a>
+</div>
+
+{% if executions %}
+<div class="card" style="padding:0;overflow:hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>Run ID</th>
+        <th>Workflow</th>
+        <th>Agent</th>
+        <th>Status</th>
+        <th>Tokens (mock: n/a)</th>
+        <th>Duration</th>
+        <th>Started</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ex in executions %}
+      <tr>
+        <td style="font-family:monospace;font-size:12px">{{ ex.run_id[:16] }}…</td>
+        <td>{% if ex.workflow %}<a href="{{ url_for('main.workflow_detail', workflow_id=ex.workflow.id) }}">{{ ex.workflow.name }}</a>{% else %}<span style="color:var(--muted)">—</span>{% endif %}</td>
+        <td>{% if ex.agent %}<a href="{{ url_for('main.agent_detail', agent_id=ex.agent.id) }}">{{ ex.agent.name }}</a>{% else %}<span style="color:var(--muted)">—</span>{% endif %}</td>
+        <td>
+          {% if ex.status == 'completed' %}<span class="badge badge-green">✓ completed</span>
+          {% elif ex.status == 'failed' %}<span class="badge badge-red">✗ failed</span>
+          {% elif ex.status == 'running' %}<span class="badge badge-blue">⟳ running</span>
+          {% elif ex.status == 'waiting_approval' %}<span class="badge badge-yellow">⏸ awaiting</span>
+          {% else %}<span class="badge badge-gray">{{ ex.status }}</span>{% endif %}
+        </td>
+        <td>—</td>
+        <td style="color:var(--muted)">{{ ex.duration_s }}</td>
+        <td style="color:var(--muted)">{{ ex.started_at.strftime('%Y-%m-%d %H:%M') if ex.started_at else '—' }}</td>
+        <td><a href="{{ url_for('main.execution_detail', exec_id=ex.id) }}" class="btn btn-sm">Detail</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:48px 20px">
+  <div style="font-size:40px;margin-bottom:12px">▷</div>
+  <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">No executions yet</div>
+  <p style="color:var(--muted);margin-bottom:20px;font-size:13px">
+    Open a workflow's detail page and click Execute to run a workflow.
+  </p>
+  <a href="{{ url_for('main.workflows') }}" class="btn btn-primary">Go to Workflows</a>
+</div>
+{% endif %}
+
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

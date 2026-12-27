@@ -1,0 +1,79 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Tool Registry{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Tool Registry</div>
+    <div class="page-sub">{{ tools|length }} tool{{ 's' if tools|length != 1 else '' }} registered</div>
+  </div>
+  <a href="{{ url_for('main.api_tools') }}" target="_blank" class="btn">◉ /api/tools JSON</a>
+</div>
+
+{% if tools %}
+<div class="card" style="padding:0;overflow:hidden">
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Tool Name</th>
+        <th>Schema</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for tool in tools %}
+      <tr>
+        <td style="color:var(--muted);width:40px">{{ loop.index }}</td>
+        <td>
+          <span style="font-family:monospace;font-size:13px;color:var(--accent)">{{ tool.name or tool | string | truncate(30) }}</span>
+        </td>
+        <td>
+          <div class="code-block" style="max-height:60px;font-size:11px">{{ tool | tojson }}</div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:48px 20px">
+  <div style="font-size:40px;margin-bottom:12px">⚙</div>
+  <p style="color:var(--muted);font-size:13px">No tools registered.</p>
+</div>
+{% endif %}
+
+<div class="card mt-16">
+  <div class="card-title mb-16">Default Tools</div>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:12px">
+    These tools are auto-registered at startup and callable from workflow steps of type <code>tool_call</code>.
+  </p>
+  <table>
+    <thead><tr><th>Name</th><th>Description</th><th>Parameters</th></tr></thead>
+    <tbody>
+      <tr>
+        <td style="font-family:monospace;color:var(--accent)">echo</td>
+        <td style="color:var(--muted)">Returns "Echo: &lt;text&gt;"</td>
+        <td style="font-family:monospace;font-size:12px">text: string</td>
+      </tr>
+      <tr>
+        <td style="font-family:monospace;color:var(--accent)">get_time</td>
+        <td style="color:var(--muted)">Returns current Unix timestamp</td>
+        <td style="color:var(--muted)">none</td>
+      </tr>
+      <tr>
+        <td style="font-family:monospace;color:var(--accent)">count_words</td>
+        <td style="color:var(--muted)">Returns word count of text</td>
+        <td style="font-family:monospace;font-size:12px">text: string</td>
+      </tr>
+      <tr>
+        <td style="font-family:monospace;color:var(--accent)">to_upper</td>
+        <td style="color:var(--muted)">Converts text to uppercase</td>
+        <td style="font-family:monospace;font-size:12px">text: string</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

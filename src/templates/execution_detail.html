@@ -1,0 +1,108 @@
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Execution — {{ execution.run_id[:16] }}{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">
+      Execution
+      {% if execution.status == 'completed' %}<span class="badge badge-green" style="margin-left:10px;font-size:13px">✓ completed</span>
+      {% elif execution.status == 'failed' %}<span class="badge badge-red" style="margin-left:10px;font-size:13px">✗ failed</span>
+      {% elif execution.status == 'running' %}<span class="badge badge-blue" style="margin-left:10px;font-size:13px">⟳ running</span>
+      {% elif execution.status == 'waiting_approval' %}<span class="badge badge-yellow" style="margin-left:10px;font-size:13px">⏸ awaiting approval</span>
+      {% endif %}
+    </div>
+    <div class="page-sub" style="font-family:monospace">{{ execution.run_id }}</div>
+  </div>
+  <a href="{{ url_for('main.executions') }}" class="btn">← Back</a>
+</div>
+
+<!-- Meta row -->
+<div class="grid-2 mb-16">
+  <div class="card">
+    <div class="card-title mb-16">Run Info</div>
+    <table>
+      <tr><td style="color:var(--muted);width:40%">Workflow</td><td>{% if execution.workflow %}<a href="{{ url_for('main.workflow_detail', workflow_id=execution.workflow.id) }}">{{ execution.workflow.name }}</a>{% else %}—{% endif %}</td></tr>
+      <tr><td style="color:var(--muted)">Agent</td><td>{% if execution.agent %}<a href="{{ url_for('main.agent_detail', agent_id=execution.agent.id) }}">{{ execution.agent.name }}</a>{% else %}—{% endif %}</td></tr>
+      <tr><td style="color:var(--muted)">Tokens Used</td><td>— (mock provider does not report usage)</td></tr>
+      <tr><td style="color:var(--muted)">Duration</td><td>{{ execution.duration_s }}</td></tr>
+      <tr><td style="color:var(--muted)">Started</td><td>{{ execution.started_at.strftime('%Y-%m-%d %H:%M:%S') if execution.started_at else '—' }}</td></tr>
+      <tr><td style="color:var(--muted)">Finished</td><td>{{ execution.finished_at.strftime('%Y-%m-%d %H:%M:%S') if execution.finished_at else '—' }}</td></tr>
+    </table>
+    {% if execution.error %}
+    <div class="alert alert-error mt-16">{{ execution.error }}</div>
+    {% endif %}
+  </div>
+
+  <!-- Output -->
+  <div class="card">
+    <div class="card-title mb-16">Output Data</div>
+    <div class="code-block">{{ output | tojson(indent=2) }}</div>
+  </div>
+</div>
+
+<!-- Checkpoints -->
+{% if checkpoints %}
+<div class="card mb-16">
+  <div class="card-title mb-16">Checkpoints ({{ checkpoints|length }})</div>
+  <table>
+    <thead><tr><th>Checkpoint ID</th><th>Step ID</th><th>Created</th><th>State Preview</th></tr></thead>
+    <tbody>
+      {% for cp in checkpoints %}
+      <tr>
+        <td style="font-family:monospace;font-size:12px">{{ cp.checkpoint_id }}</td>
+        <td style="font-family:monospace;font-size:12px">{{ cp.step_id }}</td>
+        <td style="color:var(--muted)">{{ cp.created_at.strftime('%H:%M:%S') if cp.created_at else '—' }}</td>
+        <td style="font-family:monospace;font-size:11px;color:var(--muted)">{{ cp.state_json[:80] }}{% if cp.state_json|length > 80 %}…{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<!-- Approval requests -->
+{% if approvals %}
+<div class="card mb-16" style="border-color:var(--warning)">
+  <div class="card-title mb-16" style="color:var(--warning)">⏸ Approval Requests ({{ approvals|length }})</div>
+  {% for ap in approvals %}
+  <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+      <div>
+        <span style="font-weight:600;color:var(--text)">{{ ap.description }}</span>
+        <div style="font-size:11px;color:var(--muted);margin-top:2px;font-family:monospace">{{ ap.approval_id }}</div>
+      </div>
+      {% if ap.decision == 'pending' %}
+      <span class="badge badge-yellow">pending</span>
+      {% elif ap.decision == 'approved' %}
+      <span class="badge badge-green">approved</span>
+      {% else %}
+      <span class="badge badge-red">rejected</span>
+      {% endif %}
+    </div>
+    {% if ap.decision == 'pending' %}
+    <form method="POST" action="{{ url_for('main.approve_execution', exec_id=execution.id) }}" style="display:inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="approval_id" value="{{ ap.approval_id }}">
+      <button type="submit" class="btn btn-success btn-sm">✓ Approve</button>
+    </form>
+    {% elif ap.decided_at %}
+    <span style="font-size:12px;color:var(--muted)">
+      {{ ap.decision }} by {{ ap.decided_by or '—' }}
+      {% if ap.rejection_reason %} · {{ ap.rejection_reason }}{% endif %}
+    </span>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+<!-- Full log (raw run JSON from engine if available) -->
+<div class="card">
+  <div class="card-title mb-16">Full Result JSON</div>
+  <div class="code-block">{{ execution.result_json }}</div>
+</div>
+
+<!-- Copyright © 2026 Devin B. Royal. All Rights Reserved. -->
+{% endblock %}

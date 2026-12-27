@@ -1,0 +1,75 @@
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% extends "base.html" %}
+{% block title %}Workflows{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <div class="page-title">Workflows</div>
+    <div class="page-sub">{{ workflows|length }} workflow{{ 's' if workflows|length != 1 else '' }}</div>
+  </div>
+  <button class="btn btn-primary" onclick="openModal('modal-add-workflow')">+ New Workflow</button>
+</div>
+
+{% if workflows %}
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+  {% for wf in workflows %}
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <span style="font-weight:600;font-size:15px;color:var(--text)">{{ wf.name }}</span>
+        <span class="badge badge-blue">{{ wf.step_count }} step{{ 's' if wf.step_count != 1 else '' }}</span>
+      </div>
+      {% if wf.description %}
+      <div style="font-size:12px;color:var(--muted);margin-top:5px">{{ wf.description[:100] }}{% if wf.description|length > 100 %}…{% endif %}</div>
+      {% endif %}
+    </div>
+    <div style="font-size:11px;color:var(--border)">ID: {{ wf.engine_id }}</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto">
+      <span style="font-size:11px;color:var(--muted)">
+        {{ wf.executions.count() }} run{{ 's' if wf.executions.count() != 1 else '' }}
+      </span>
+      <div class="flex">
+        <a href="{{ url_for('main.workflow_detail', workflow_id=wf.id) }}" class="btn btn-sm">Detail / Run</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card" style="text-align:center;padding:48px 20px">
+  <div style="font-size:40px;margin-bottom:12px">⟳</div>
+  <div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">No workflows yet</div>
+  <p style="color:var(--muted);margin-bottom:20px;font-size:13px">Workflows chain LLM prompts, tool calls, and approval gates into a durable pipeline.</p>
+  <button class="btn btn-primary" onclick="openModal('modal-add-workflow')">+ New Workflow</button>
+</div>
+{% endif %}
+
+<!-- Add Workflow Modal -->
+<div class="modal-overlay" id="modal-add-workflow">
+  <div class="modal">
+    <div class="modal-title">New Workflow</div>
+    <form method="POST" action="{{ url_for('main.workflows') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="form-group">
+        <label>Workflow Name *</label>
+        <input type="text" name="name" required placeholder="e.g. Data Analysis Pipeline">
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea name="description" placeholder="Describe what this workflow does…"></textarea>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px">
+        A default 3-step workflow (Plan → Echo → Finalise) will be created.
+        You can extend it via the detail view.
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn" onclick="closeModal('modal-add-workflow')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Workflow</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Copyright © Devin B. Royal. All Rights Reserved. -->
+{% endblock %}
